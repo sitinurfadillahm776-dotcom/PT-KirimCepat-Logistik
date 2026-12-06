@@ -1,0 +1,1593 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIM-KCL | PT KirimCepat Logistik</title>
+
+<style>
+:root {
+    --primary: #154080;
+    --secondary: #f58220;
+    --background: #f3f6fb;
+    --white: #ffffff;
+    --text: #263238;
+    --muted: #68758a;
+    --border: #e1e7ef;
+    --green: #18864b;
+    --red: #c62828;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.orange {
+    background: var(--secondary);
+}
+
+.light {
+    background: #e8eef7;
+    color: var(--primary);
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ccd5e0;
+    border-radius: 6px;
+    width: 100%;
+}
+
+/* LOGIN */
+
+#login {
+    min-height: 100vh;
+    display: flex;
+    background: white;
+}
+
+.intro {
+    flex: 1;
+    background: var(--primary);
+    color: white;
+    padding: 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.intro h1 {
+    font-size: 45px;
+    margin: 0;
+}
+
+.intro span {
+    color: var(--secondary);
+}
+
+.intro p {
+    line-height: 1.7;
+}
+
+.loginbox {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.loginbox form {
+    width: 100%;
+    max-width: 350px;
+    display: grid;
+    gap: 15px;
+}
+
+.loginbox h2 {
+    color: var(--primary);
+}
+
+label {
+    display: grid;
+    gap: 7px;
+    font-weight: bold;
+}
+
+/* APLIKASI */
+
+#app {
+    display: none;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 225px;
+    background: var(--primary);
+    color: white;
+    padding-top: 22px;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+    padding: 0 20px;
+}
+
+.brand small {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.nav {
+    margin-top: 30px;
+}
+
+.nav a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: var(--secondary);
+}
+
+.logout {
+    position: absolute;
+    bottom: 20px;
+    padding: 15px 20px;
+    cursor: pointer;
+}
+
+main {
+    margin-left: 225px;
+    padding: 25px;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 10px;
+}
+
+.topline h1 {
+    color: var(--primary);
+    font-size: 24px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* DASHBOARD */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card, .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 2px 6px #00000008;
+}
+
+.card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.card strong {
+    display: block;
+    color: var(--primary);
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.card small {
+    color: var(--green);
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+.panel h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* TABEL */
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.tablewrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background: #edf2f9;
+    color: var(--primary);
+    text-align: left;
+}
+
+th, td {
+    padding: 11px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.status-ok {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.status-late {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* GRAFIK */
+
+.bar-chart {
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding: 15px 10px 0;
+    border-bottom: 1px solid #aaa;
+}
+
+.bar-item {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar {
+    width: 45px;
+    max-width: 80%;
+    background: var(--primary);
+    border-radius: 5px 5px 0 0;
+    position: relative;
+}
+
+.bar span {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+}
+
+.bar-item small {
+    color: var(--muted);
+    text-align: center;
+}
+
+.result {
+    margin-top: 15px;
+    color: var(--primary);
+    font-size: 18px;
+    line-height: 1.8;
+    font-weight: bold;
+}
+
+.log {
+    background: #132a45;
+    color: #b9f6ca;
+    padding: 15px;
+    border-radius: 7px;
+    line-height: 1.8;
+}
+
+@media(max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 620px) {
+    #login {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+    }
+
+    .nav {
+        display: flex;
+        overflow-x: auto;
+        margin-top: 10px;
+    }
+
+    .nav a {
+        white-space: nowrap;
+    }
+
+    .logout {
+        position: static;
+    }
+
+    main {
+        margin: 0;
+        padding: 15px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN LOGIN -->
+
+<section id="login">
+
+    <div class="intro">
+        <h1>Kirim<span>Cepat</span><br>Logistik</h1>
+
+        <p>
+            Sistem Informasi Manajemen Terintegrasi
+            PT KirimCepat Logistik
+        </p>
+
+        <p>
+            Modul Operasional, SDM, Akuntansi,
+            Keuangan, dan Pelaporan.
+        </p>
+    </div>
+
+    <div class="loginbox">
+
+        <form onsubmit="login(event)">
+
+            <h2>Login SIM-KCL</h2>
+
+            <label>
+                Nama Pengguna
+                <input id="username"
+                       type="text"
+                       placeholder="Masukkan nama pengguna"
+                       required>
+            </label>
+
+            <label>
+                Kata Sandi
+                <input type="password"
+                       placeholder="Masukkan kata sandi"
+                       required>
+            </label>
+
+            <label>
+                Hak Akses
+                <select id="role">
+                    <option>Pimpinan (Manajer)</option>
+                    <option>Admin Operasional</option>
+                    <option>Admin SDM</option>
+                    <option>Admin Akuntansi</option>
+                    <option>Admin Keuangan</option>
+                    <option>Kurir</option>
+                </select>
+            </label>
+
+            <button class="orange" type="submit">
+                MASUK
+            </button>
+
+            <small class="muted">
+                Prototype rancangan antarmuka SIM-KCL.
+                Login pada rancangan ini masih berupa simulasi.
+            </small>
+
+        </form>
+
+    </div>
+</section>
+
+
+<!-- APLIKASI UTAMA -->
+
+<div id="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            SIM-KCL
+            <small>PT KirimCepat Logistik</small>
+        </div>
+
+        <nav class="nav">
+
+            <a class="active"
+               onclick="showPage('dashboard',this)">
+                Dashboard
+            </a>
+
+            <a onclick="showPage('data',this)">
+                Manajemen Data
+            </a>
+
+            <a onclick="showPage('process',this)">
+                Pengolahan Data
+            </a>
+
+            <a onclick="showPage('reports',this)">
+                Laporan dan Visualisasi
+            </a>
+
+        </nav>
+
+        <div class="logout" onclick="logout()">
+            Keluar
+        </div>
+
+    </aside>
+
+
+    <main>
+
+        <div class="topline">
+            <h1 id="pageTitle">Dashboard SIM-KCL</h1>
+            <span id="userInfo" class="muted"></span>
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="cards">
+
+                <div class="card">
+                    <span>Total Pesanan</span>
+                    <strong>5</strong>
+                    <small>Periode 1–5 Desember 2026</small>
+                </div>
+
+                <div class="card">
+                    <span>Ketepatan Pengiriman</span>
+                    <strong>80%</strong>
+                    <small>4 dari 5 pesanan</small>
+                </div>
+
+                <div class="card">
+                    <span>Total Tarif Pengiriman</span>
+                    <strong>Rp900.000</strong>
+                    <small>5 pesanan</small>
+                </div>
+
+                <div class="card">
+                    <span>Arus Kas Bersih</span>
+                    <strong>Rp270.000</strong>
+                    <small>Penerimaan - Pengeluaran</small>
+                </div>
+
+            </div>
+
+
+            <div class="grid2">
+
+                <div class="panel">
+
+                    <h3>Data Pesanan dan Pengiriman</h3>
+
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Pesanan</th>
+                                    <th>Pelanggan</th>
+                                    <th>Tujuan</th>
+                                    <th>Kurir</th>
+                                    <th>Ketepatan</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentOrders"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Ringkasan Keuangan</h3>
+
+                    <p>
+                        Pembayaran diterima:
+                        <b>Rp575.000</b>
+                    </p>
+
+                    <p>
+                        Sisa piutang:
+                        <b>Rp325.000</b>
+                    </p>
+
+                    <p>
+                        Biaya perjalanan:
+                        <b>Rp210.000</b>
+                    </p>
+
+                    <p>
+                        Insentif kurir:
+                        <b>Rp95.000</b>
+                    </p>
+
+                    <p class="muted">
+                        Informasi keuangan berdasarkan
+                        data simulasi pada PRD Bagian 4.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANAJEMEN DATA -->
+
+        <section id="data" class="page">
+
+            <div class="panel">
+
+                <h3>Manajemen Data Terintegrasi</h3>
+
+                <div class="toolbar">
+
+                    <select id="dataType"
+                            onchange="renderData()">
+
+                        <option value="orders">
+                            Pesanan dan Pengiriman
+                        </option>
+
+                        <option value="couriers">
+                            Data Kurir dan SDM
+                        </option>
+
+                        <option value="costs">
+                            Biaya Operasional
+                        </option>
+
+                        <option value="invoices">
+                            Tagihan dan Pembayaran
+                        </option>
+
+                        <option value="cash">
+                            Data Arus Kas
+                        </option>
+
+                    </select>
+
+                    <input id="search"
+                           placeholder="Cari data..."
+                           oninput="renderData()">
+
+                    <button class="light"
+                            onclick="alert('Form tambah data merupakan rancangan lanjutan.')">
+                        Tambah Data
+                    </button>
+
+                </div>
+
+                <div class="tablewrap">
+                    <table id="dataTable"></table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PENGOLAHAN DATA -->
+
+        <section id="process" class="page">
+
+            <div class="grid2">
+
+                <div class="panel">
+
+                    <h3>Perhitungan Biaya Langsung</h3>
+
+                    <p class="muted">
+                        Perhitungan menggunakan biaya perjalanan
+                        dan alokasi insentif kurir.
+                    </p>
+
+                    <label>
+                        Pilih ID Pesanan
+
+                        <select id="orderCalc"
+                                onchange="calcDirect()">
+
+                            <option>ORD001</option>
+                            <option>ORD002</option>
+                            <option>ORD003</option>
+                            <option>ORD004</option>
+                            <option>ORD005</option>
+
+                        </select>
+                    </label>
+
+                    <div id="directResult" class="result"></div>
+
+                    <p class="muted">
+                        Alokasi insentif per pengiriman berhasil
+                        merupakan asumsi perhitungan untuk
+                        keperluan simulasi.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Rekapitulasi Lembur dan Insentif</h3>
+
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Kurir</th>
+                                    <th>Nama</th>
+                                    <th>Lembur</th>
+                                    <th>Berhasil</th>
+                                    <th>Insentif</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="courierSummary"></tbody>
+
+                        </table>
+                    </div>
+
+                    <p class="muted">
+                        Total lembur 6 jam dan insentif
+                        Rp95.000.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Sinkronisasi Antar Modul</h3>
+
+                <p class="muted">
+                    Operasional → SDM → Akuntansi →
+                    Keuangan → Dashboard.
+                </p>
+
+                <button onclick="syncData()">
+                    Jalankan Sinkronisasi
+                </button>
+
+                <div id="syncLog" class="log"
+                     style="margin-top:15px">
+                    Menunggu proses sinkronisasi...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LAPORAN DAN VISUALISASI -->
+
+        <section id="reports" class="page">
+
+            <div class="cards">
+
+                <div class="card">
+                    <span>Total Penerimaan</span>
+                    <strong>Rp575.000</strong>
+                </div>
+
+                <div class="card">
+                    <span>Total Pengeluaran</span>
+                    <strong>Rp305.000</strong>
+                </div>
+
+                <div class="card">
+                    <span>Arus Kas Bersih</span>
+                    <strong>Rp270.000</strong>
+                </div>
+
+                <div class="card">
+                    <span>Total Piutang</span>
+                    <strong>Rp325.000</strong>
+                </div>
+
+            </div>
+
+
+            <div class="grid2">
+
+                <div class="panel">
+
+                    <h3>Komposisi Arus Kas</h3>
+
+                    <div id="cashChart"
+                         class="bar-chart"></div>
+
+                    <p class="muted">
+                        Nilai dalam ribuan rupiah.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Ketepatan Pengiriman</h3>
+
+                    <div id="deliveryChart"
+                         class="bar-chart"></div>
+
+                    <p class="muted">
+                        4 pesanan tepat waktu dan
+                        1 pesanan terlambat.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Rekapitulasi Tagihan dan Pembayaran</h3>
+
+                <div class="tablewrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID Tagihan</th>
+                                <th>ID Pesanan</th>
+                                <th>Tagihan</th>
+                                <th>Pembayaran</th>
+                                <th>Sisa Piutang</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="invoiceSummary"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="muted">
+                    Periode simulasi 1–5 Desember 2026.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =================================
+   1. DATA SIMULASI PRD SIM-KCL
+================================= */
+
+const orders = [
+
+    {
+        id: "ORD001",
+        customer: "Toko A",
+        from: "Makassar",
+        to: "Maros",
+        tariff: 150000,
+        courier: "K001",
+        status: "Terkirim",
+        timing: "Tepat Waktu"
+    },
+
+    {
+        id: "ORD002",
+        customer: "Toko B",
+        from: "Makassar",
+        to: "Pare-pare",
+        tariff: 200000,
+        courier: "K002",
+        status: "Terkirim",
+        timing: "Tepat Waktu"
+    },
+
+    {
+        id: "ORD003",
+        customer: "Toko C",
+        from: "Makassar",
+        to: "Soppeng",
+        tariff: 200000,
+        courier: "K001",
+        status: "Terkirim",
+        timing: "Terlambat"
+    },
+
+    {
+        id: "ORD004",
+        customer: "Toko D",
+        from: "Makassar",
+        to: "Bone",
+        tariff: 225000,
+        courier: "K003",
+        status: "Terkirim",
+        timing: "Tepat Waktu"
+    },
+
+    {
+        id: "ORD005",
+        customer: "Toko E",
+        from: "Makassar",
+        to: "Gowa",
+        tariff: 125000,
+        courier: "K001",
+        status: "Terkirim",
+        timing: "Tepat Waktu"
+    }
+
+];
+
+
+const costs = [
+
+    {
+        order: "ORD001",
+        courier: "K001",
+        fuel: 25000,
+        other: 5000,
+        total: 30000
+    },
+
+    {
+        order: "ORD002",
+        courier: "K002",
+        fuel: 35000,
+        other: 10000,
+        total: 45000
+    },
+
+    {
+        order: "ORD003",
+        courier: "K001",
+        fuel: 40000,
+        other: 10000,
+        total: 50000
+    },
+
+    {
+        order: "ORD004",
+        courier: "K003",
+        fuel: 45000,
+        other: 15000,
+        total: 60000
+    },
+
+    {
+        order: "ORD005",
+        courier: "K001",
+        fuel: 20000,
+        other: 5000,
+        total: 25000
+    }
+
+];
+
+
+const couriers = [
+
+    {
+        id: "K001",
+        name: "Andi",
+        hours: 3,
+        done: 2,
+        incentive: 40000
+    },
+
+    {
+        id: "K002",
+        name: "Budi",
+        hours: 2,
+        done: 2,
+        incentive: 35000
+    },
+
+    {
+        id: "K003",
+        name: "Citra",
+        hours: 1,
+        done: 1,
+        incentive: 20000
+    }
+
+];
+
+
+const invoices = [
+
+    {
+        id: "INV001",
+        order: "ORD001",
+        bill: 150000,
+        paid: 150000,
+        status: "Lunas"
+    },
+
+    {
+        id: "INV002",
+        order: "ORD002",
+        bill: 200000,
+        paid: 200000,
+        status: "Lunas"
+    },
+
+    {
+        id: "INV003",
+        order: "ORD003",
+        bill: 200000,
+        paid: 100000,
+        status: "Dibayar Sebagian"
+    },
+
+    {
+        id: "INV004",
+        order: "ORD004",
+        bill: 225000,
+        paid: 0,
+        status: "Belum Dibayar"
+    },
+
+    {
+        id: "INV005",
+        order: "ORD005",
+        bill: 125000,
+        paid: 125000,
+        status: "Lunas"
+    }
+
+];
+
+
+const cash = [
+
+    {
+        name: "Pembayaran pelanggan",
+        type: "Penerimaan",
+        amount: 575000
+    },
+
+    {
+        name: "Biaya perjalanan",
+        type: "Pengeluaran",
+        amount: 210000
+    },
+
+    {
+        name: "Insentif kurir",
+        type: "Pengeluaran",
+        amount: 95000
+    }
+
+];
+
+
+/* =================================
+   2. FORMAT RUPIAH
+================================= */
+
+function rupiah(number) {
+
+    return "Rp" +
+        Number(number).toLocaleString("id-ID");
+
+}
+
+
+/* =================================
+   3. LOGIN DAN LOGOUT
+================================= */
+
+function login(event) {
+
+    event.preventDefault();
+
+    document.getElementById("login").style.display =
+        "none";
+
+    document.getElementById("app").style.display =
+        "block";
+
+    const username =
+        document.getElementById("username").value;
+
+    const role =
+        document.getElementById("role").value;
+
+    document.getElementById("userInfo").textContent =
+        username + " | " + role;
+
+    renderDashboard();
+    renderData();
+    renderProcess();
+    renderReports();
+
+}
+
+
+function logout() {
+
+    document.getElementById("app").style.display =
+        "none";
+
+    document.getElementById("login").style.display =
+        "flex";
+
+}
+
+
+/* =================================
+   4. NAVIGASI HALAMAN
+================================= */
+
+function showPage(id, element) {
+
+    document.querySelectorAll(".page")
+        .forEach(page => page.classList.remove("active"));
+
+    document.getElementById(id)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav a")
+        .forEach(link => link.classList.remove("active"));
+
+    element.classList.add("active");
+
+    const titles = {
+
+        dashboard: "Dashboard SIM-KCL",
+        data: "Manajemen Data",
+        process: "Pengolahan Data",
+        reports: "Laporan dan Visualisasi"
+
+    };
+
+    document.getElementById("pageTitle").textContent =
+        titles[id];
+
+}
+
+
+/* =================================
+   5. DASHBOARD
+================================= */
+
+function renderDashboard() {
+
+    document.getElementById("recentOrders").innerHTML =
+
+        orders.map(order => `
+
+            <tr>
+
+                <td>${order.id}</td>
+
+                <td>${order.customer}</td>
+
+                <td>${order.to}</td>
+
+                <td>${order.courier}</td>
+
+                <td class="${
+                    order.timing === "Terlambat"
+                    ? "status-late"
+                    : "status-ok"
+                }">
+
+                    ${order.timing}
+
+                </td>
+
+            </tr>
+
+        `).join("");
+
+}
+
+
+/* =================================
+   6. MANAJEMEN DATA
+================================= */
+
+function renderData() {
+
+    const type =
+        document.getElementById("dataType").value;
+
+    const keyword =
+        document.getElementById("search")
+        .value.toLowerCase();
+
+    let headers = [];
+    let rows = [];
+
+
+    if (type === "orders") {
+
+        headers = [
+            "ID Pesanan",
+            "Pelanggan",
+            "Asal",
+            "Tujuan",
+            "Tarif",
+            "ID Kurir",
+            "Status",
+            "Ketepatan"
+        ];
+
+        rows = orders.map(o => [
+
+            o.id,
+            o.customer,
+            o.from,
+            o.to,
+            rupiah(o.tariff),
+            o.courier,
+            o.status,
+            o.timing
+
+        ]);
+
+    }
+
+
+    if (type === "couriers") {
+
+        headers = [
+            "ID Kurir",
+            "Nama Kurir",
+            "Jam Lembur",
+            "Pengiriman Berhasil",
+            "Insentif"
+        ];
+
+        rows = couriers.map(c => [
+
+            c.id,
+            c.name,
+            c.hours + " jam",
+            c.done,
+            rupiah(c.incentive)
+
+        ]);
+
+    }
+
+
+    if (type === "costs") {
+
+        headers = [
+            "ID Pesanan",
+            "ID Kurir",
+            "Biaya BBM",
+            "Tol/Parkir",
+            "Total Biaya"
+        ];
+
+        rows = costs.map(c => [
+
+            c.order,
+            c.courier,
+            rupiah(c.fuel),
+            rupiah(c.other),
+            rupiah(c.total)
+
+        ]);
+
+    }
+
+
+    if (type === "invoices") {
+
+        headers = [
+            "ID Tagihan",
+            "ID Pesanan",
+            "Tagihan",
+            "Pembayaran",
+            "Sisa Piutang",
+            "Status"
+        ];
+
+        rows = invoices.map(i => [
+
+            i.id,
+            i.order,
+            rupiah(i.bill),
+            rupiah(i.paid),
+            rupiah(i.bill - i.paid),
+            i.status
+
+        ]);
+
+    }
+
+
+    if (type === "cash") {
+
+        headers = [
+            "Keterangan",
+            "Jenis Transaksi",
+            "Jumlah"
+        ];
+
+        rows = cash.map(c => [
+
+            c.name,
+            c.type,
+            rupiah(c.amount)
+
+        ]);
+
+    }
+
+
+    const filtered = rows.filter(row =>
+
+        row.join(" ").toLowerCase()
+        .includes(keyword)
+
+    );
+
+
+    document.getElementById("dataTable").innerHTML = `
+
+        <thead>
+            <tr>
+                ${headers.map(h => `<th>${h}</th>`).join("")}
+            </tr>
+        </thead>
+
+        <tbody>
+
+            ${filtered.map(row => `
+
+                <tr>
+                    ${row.map(value => `<td>${value}</td>`).join("")}
+                </tr>
+
+            `).join("")}
+
+        </tbody>
+
+    `;
+
+}
+
+
+/* =================================
+   7. PENGOLAHAN BIAYA LANGSUNG
+================================= */
+
+function calcDirect() {
+
+    const id =
+        document.getElementById("orderCalc").value;
+
+    const cost =
+        costs.find(c => c.order === id);
+
+    const order =
+        orders.find(o => o.id === id);
+
+    const courier =
+        couriers.find(c => c.id === order.courier);
+
+
+    const allocatedIncentive =
+        Math.round(courier.incentive / courier.done);
+
+    const directCost =
+        cost.total + allocatedIncentive;
+
+
+    document.getElementById("directResult").innerHTML = `
+
+        Biaya perjalanan:
+        ${rupiah(cost.total)}
+        <br>
+
+        Alokasi insentif:
+        ${rupiah(allocatedIncentive)}
+        <br>
+
+        Total biaya langsung indikatif:
+        ${rupiah(directCost)}
+
+    `;
+
+}
+
+
+/* =================================
+   8. REKAPITULASI KURIR
+================================= */
+
+function renderProcess() {
+
+    document.getElementById("courierSummary").innerHTML =
+
+        couriers.map(c => `
+
+            <tr>
+
+                <td>${c.id}</td>
+
+                <td>${c.name}</td>
+
+                <td>${c.hours} jam</td>
+
+                <td>${c.done}</td>
+
+                <td>${rupiah(c.incentive)}</td>
+
+            </tr>
+
+        `).join("");
+
+}
+
+
+/* =================================
+   9. SINKRONISASI MODUL
+================================= */
+
+function syncData() {
+
+    const messages = [
+
+        "[Operasional] 5 pesanan ORD001–ORD005 berhasil dibaca.",
+
+        "[SDM] Data 3 kurir, 6 jam lembur, dan insentif Rp95.000 berhasil dibaca.",
+
+        "[Akuntansi] Total biaya perjalanan Rp210.000 berhasil direkap.",
+
+        "[Keuangan] Tagihan Rp900.000, pembayaran Rp575.000, dan piutang Rp325.000 berhasil diperbarui.",
+
+        "[Dashboard] Sinkronisasi data simulasi selesai."
+
+    ];
+
+    document.getElementById("syncLog").innerHTML =
+        messages.join("<br>");
+
+}
+
+
+/* =================================
+   10. GRAFIK LAPORAN
+================================= */
+
+function makeBars(elementId, items, maxValue) {
+
+    document.getElementById(elementId).innerHTML =
+
+        items.map(item => `
+
+            <div class="bar-item">
+
+                <div class="bar"
+                     style="height:${
+                        Math.max(3, item.value / maxValue * 165)
+                     }px">
+
+                    <span>${item.label}</span>
+
+                </div>
+
+                <small>${item.name}</small>
+
+            </div>
+
+        `).join("");
+
+}
+
+
+/* =================================
+   11. LAPORAN KEUANGAN
+================================= */
+
+function renderReports() {
+
+    makeBars(
+
+        "cashChart",
+
+        [
+
+            {
+                name: "Penerimaan",
+                value: 575,
+                label: "575 rb"
+            },
+
+            {
+                name: "Biaya Perjalanan",
+                value: 210,
+                label: "210 rb"
+            },
+
+            {
+                name: "Insentif",
+                value: 95,
+                label: "95 rb"
+            }
+
+        ],
+
+        575
+
+    );
+
+
+    makeBars(
+
+        "deliveryChart",
+
+        [
+
+            {
+                name: "Tepat Waktu",
+                value: 4,
+                label: "4"
+            },
+
+            {
+                name: "Terlambat",
+                value: 1,
+                label: "1"
+            }
+
+        ],
+
+        5
+
+    );
+
+
+    document.getElementById("invoiceSummary").innerHTML =
+
+        invoices.map(i => `
+
+            <tr>
+
+                <td>${i.id}</td>
+
+                <td>${i.order}</td>
+
+                <td>${rupiah(i.bill)}</td>
+
+                <td>${rupiah(i.paid)}</td>
+
+                <td>${rupiah(i.bill - i.paid)}</td>
+
+                <td>${i.status}</td>
+
+            </tr>
+
+        `).join("");
+
+}
+
+
+/* =================================
+   12. INISIALISASI SISTEM
+================================= */
+
+renderDashboard();
+renderProcess();
+renderReports();
+
+</script>
+
+</body>
+</html>
+
